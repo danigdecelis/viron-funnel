@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Madurez IA | Viron Global Solutions</title>
+<meta name="description" content="Descubre en qué punto está tu empresa antes de invertir en inteligencia artificial. Checklist gratuito para directivos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.65;color:#0A0A0A;background:#fff;-webkit-font-smoothing:antialiased;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(10,10,10,0.08);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-wordmark{display:flex;flex-direction:column;}
+.nav-wordmark-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;letter-spacing:0.5px;color:#0A0A0A;line-height:1;}
+.nav-wordmark-sub{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:#6B6B6B;line-height:1;margin-top:2px;}
+.nav-cta{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:#fff;background:#0A0A0A;padding:10px 24px;border-radius:100px;text-decoration:none;transition:opacity 0.2s;border:none;cursor:pointer;letter-spacing:0.2px;}
+.nav-cta:hover{opacity:0.8;}
+
+/* TICKER */
+.ticker{background:#0A0A0A;padding:14px 0;overflow:hidden;white-space:nowrap;}
+.ticker-track{display:inline-flex;animation:ticker 28s linear infinite;}
+.ticker-item{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.7);padding:0 32px;}
+.ticker-dot{color:rgba(255,255,255,0.3);}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* HERO */
+.hero{padding:160px 40px 100px;max-width:1200px;margin:0 auto;}
+.hero-label{display:flex;align-items:center;gap:12px;margin-bottom:40px;}
+.hero-label-line{width:28px;height:1px;background:#0A0A0A;}
+.hero-label-text{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:#6B6B6B;}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:start;}
+.hero-h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(42px,6vw,76px);line-height:1.0;letter-spacing:-3px;color:#0A0A0A;margin-bottom:28px;}
+.hero-h1 em{font-style:italic;font-weight:700;}
+.hero-sub{font-family:'DM Sans',sans-serif;font-size:18px;font-weight:400;line-height:1.7;color:#3A3A3A;max-width:480px;margin-bottom:40px;}
+.hero-bullets{list-style:none;margin-bottom:0;}
+.hero-bullets li{display:flex;align-items:flex-start;gap:12px;font-size:15px;color:#3A3A3A;padding:8px 0;border-bottom:1px solid rgba(10,10,10,0.07);}
+.hero-bullets li:last-child{border-bottom:none;}
+.hero-bullet-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#6B6B6B;min-width:20px;padding-top:2px;}
+
+/* FORM CARD */
+.form-card{background:#0A0A0A;border-radius:4px;padding:44px 40px;position:sticky;top:88px;}
+.form-card-label{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:20px;}
+.form-card h3{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;line-height:1.2;color:#fff;margin-bottom:12px;letter-spacing:-0.5px;}
+.form-card p{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:28px;}
+.form-card input[type="text"],
+.form-card input[type="email"]{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:4px;padding:14px 16px;font-family:'DM Sans',sans-serif;font-size:14px;color:#fff;outline:none;transition:border-color 0.2s;margin-bottom:12px;}
+.form-card input::placeholder{color:rgba(255,255,255,0.3);}
+.form-card input:focus{border-color:rgba(255,255,255,0.4);}
+.form-card button{width:100%;background:#fff;color:#0A0A0A;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;padding:15px 24px;border-radius:100px;border:none;cursor:pointer;transition:opacity 0.2s;margin-top:4px;letter-spacing:0.2px;}
+.form-card button:hover{opacity:0.85;}
+.form-privacy{font-size:11px;color:rgba(255,255,255,0.3);text-align:center;margin-top:16px;line-height:1.5;}
+.form-success{display:none;text-align:center;padding:20px 0;}
+.form-success p{color:#fff;font-size:15px;line-height:1.6;}
+.form-success strong{display:block;font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px;}
+
+/* STATS */
+.stats{background:#F5F4F0;padding:80px 40px;border-top:1px solid rgba(10,10,10,0.08);border-bottom:1px solid rgba(10,10,10,0.08);}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:0;}
+.stat-item{padding:0 40px;border-right:1px solid rgba(10,10,10,0.1);}
+.stat-item:first-child{padding-left:0;}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(48px,5vw,72px);color:#0A0A0A;letter-spacing:-3px;line-height:1;margin-bottom:12px;}
+.stat-label{font-size:14px;color:#6B6B6B;line-height:1.5;max-width:180px;}
+
+/* PROBLEM */
+.problem{padding:100px 40px;max-width:1200px;margin:0 auto;}
+.section-label{display:flex;align-items:center;gap:12px;margin-bottom:48px;}
+.section-label-line{width:28px;height:1px;background:#0A0A0A;}
+.section-label-text{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:#6B6B6B;}
+.problem h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(32px,4vw,52px);letter-spacing:-2px;line-height:1.05;color:#0A0A0A;max-width:700px;margin-bottom:60px;}
+.problem h2 em{font-style:italic;}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(10,10,10,0.08);}
+.problem-item{background:#fff;padding:36px 32px;}
+.problem-item-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#6B6B6B;margin-bottom:16px;letter-spacing:1px;}
+.problem-item h4{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:#0A0A0A;margin-bottom:10px;line-height:1.25;}
+.problem-item p{font-size:14px;color:#555;line-height:1.65;}
+
+/* WHAT'S INSIDE */
+.inside{padding:100px 40px;background:#0A0A0A;}
+.inside-inner{max-width:1200px;margin:0 auto;}
+.inside .section-label-line{background:rgba(255,255,255,0.3);}
+.inside .section-label-text{color:rgba(255,255,255,0.4);}
+.inside h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(32px,4vw,52px);letter-spacing:-2px;line-height:1.05;color:#fff;margin-bottom:60px;}
+.inside-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,0.08);}
+.inside-item{background:#0A0A0A;padding:36px 32px;border-bottom:none;}
+.inside-item-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.3);margin-bottom:14px;letter-spacing:1px;}
+.inside-item h4{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:#fff;margin-bottom:8px;}
+.inside-item p{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.65;}
+
+/* AUTHORITY */
+.authority{padding:100px 40px;max-width:1200px;margin:0 auto;}
+.authority-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.authority-left h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,3.5vw,44px);letter-spacing:-1.5px;line-height:1.1;color:#0A0A0A;margin-bottom:24px;}
+.authority-left p{font-size:16px;color:#555;line-height:1.7;margin-bottom:16px;}
+.authority-right{background:#F5F4F0;padding:44px;border-radius:4px;}
+.authority-name{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#0A0A0A;margin-bottom:4px;}
+.authority-title{font-size:13px;color:#6B6B6B;letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;}
+.authority-items{list-style:none;}
+.authority-items li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(10,10,10,0.08);font-size:14px;color:#3A3A3A;line-height:1.4;}
+.authority-items li:last-child{border-bottom:none;}
+.authority-items li::before{content:"—";color:#6B6B6B;font-size:12px;margin-top:2px;flex-shrink:0;}
+
+/* FINAL CTA */
+.final-cta{background:#0A0A0A;padding:120px 40px;}
+.final-cta-inner{max-width:800px;margin:0 auto;text-align:center;}
+.final-cta h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(32px,4.5vw,56px);letter-spacing:-2px;line-height:1.05;color:#fff;margin-bottom:24px;}
+.final-cta h2 em{font-style:italic;}
+.final-cta p{font-size:17px;color:rgba(255,255,255,0.55);margin-bottom:48px;line-height:1.7;}
+.final-form{max-width:480px;margin:0 auto;}
+.final-form input[type="email"],
+.final-form input[type="text"]{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:4px;padding:16px 20px;font-family:'DM Sans',sans-serif;font-size:15px;color:#fff;outline:none;margin-bottom:12px;transition:border-color 0.2s;}
+.final-form input::placeholder{color:rgba(255,255,255,0.3);}
+.final-form input:focus{border-color:rgba(255,255,255,0.4);}
+.final-form button{width:100%;background:#fff;color:#0A0A0A;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;padding:17px 24px;border-radius:100px;border:none;cursor:pointer;transition:opacity 0.2s;letter-spacing:0.2px;}
+.final-form button:hover{opacity:0.85;}
+.final-privacy{font-size:12px;color:rgba(255,255,255,0.25);margin-top:16px;}
+.final-success{display:none;padding:20px 0;}
+.final-success p{color:rgba(255,255,255,0.7);font-size:16px;line-height:1.6;}
+.final-success strong{display:block;font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#fff;margin-bottom:8px;}
+
+/* FOOTER */
+footer{background:#0A0A0A;border-top:1px solid rgba(255,255,255,0.06);padding:32px 40px;display:flex;align-items:center;justify-content:space-between;}
+.footer-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.25);letter-spacing:0.5px;}
+.footer-link{font-size:12px;color:rgba(255,255,255,0.25);text-decoration:none;letter-spacing:0.5px;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .hero{padding:120px 20px 60px;}
+  .hero-grid{grid-template-columns:1fr;gap:48px;}
+  .form-card{position:static;}
+  .stats-inner{grid-template-columns:1fr;gap:40px;}
+  .stat-item{padding:0;border-right:none;border-bottom:1px solid rgba(10,10,10,0.1);padding-bottom:32px;}
+  .stat-item:last-child{border-bottom:none;padding-bottom:0;}
+  .problem,.authority{padding:60px 20px;}
+  .problem-grid{grid-template-columns:1fr;}
+  .inside{padding:60px 20px;}
+  .inside-grid{grid-template-columns:1fr;}
+  .authority-grid{grid-template-columns:1fr;gap:40px;}
+  .stats{padding:60px 20px;}
+  .final-cta{padding:80px 20px;}
+  footer{flex-direction:column;gap:16px;text-align:center;padding:32px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg width="26" height="30" viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="20,2 38.2,12.5 38.2,33.5 20,44 1.8,33.5 1.8,12.5" fill="#0A0A0A"/>
+      <polygon points="20,10 30.9,16.5 30.9,29.5 20,36 9.1,29.5 9.1,16.5" fill="#fff"/>
+    </svg>
+    <div class="nav-wordmark">
+      <span class="nav-wordmark-name">VIRON</span>
+      <span class="nav-wordmark-sub">Global Solutions</span>
+    </div>
+  </a>
+  <a href="#diagnostico" class="nav-cta">Descargar gratis</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">
+    <span class="hero-label-line"></span>
+    <span class="hero-label-text">Recurso gratuito para directivos</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h1 class="hero-h1">¿Está tu empresa <em>lista</em> para la IA?</h1>
+      <p class="hero-sub">El 80% de los proyectos de IA fracasan porque las empresas no evalúan su punto de partida real. Este diagnóstico gratuito cambia eso.</p>
+      <ul class="hero-bullets">
+        <li><span class="hero-bullet-num">01</span>Evalúa tu madurez de datos, procesos y cultura en menos de 10 minutos</li>
+        <li><span class="hero-bullet-num">02</span>Identifica las brechas que bloquean cualquier proyecto de IA</li>
+        <li><span class="hero-bullet-num">03</span>Obtén un plan de acción priorizado para dar el primer paso correcto</li>
+        <li><span class="hero-bullet-num">04</span>Diseñado para CTOs, Directores de Operaciones y equipos de dirección</li>
+      </ul>
+    </div>
+
+    <div id="diagnostico" class="form-card">
+      <div class="form-card-label">Descarga gratuita</div>
+      <h3>El Diagnóstico de Madurez IA</h3>
+      <p>Descubre en qué punto está tu empresa antes de invertir en inteligencia artificial.</p>
+      <form id="heroForm" onsubmit="handleSubmit(event,'heroSuccess')">
+        <input type="text" name="name" placeholder="Tu nombre" required>
+        <input type="email" name="email" placeholder="Tu email profesional" required>
+        <button type="submit">Descargar el Diagnóstico &rarr;</button>
+      </form>
+      <p class="form-privacy">Sin spam. Solo el diagnóstico y contenido relevante de Viron.</p>
+      <div class="form-success" id="heroSuccess">
+        <strong>Diagnóstico enviado.</strong>
+        <p>Revisa tu bandeja de entrada. En los próximos minutos recibirás el checklist completo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">CONSULTORÍA ESTRATÉGICA DE IA</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">AUTOMATIZACIÓN DE PROCESOS</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">DESARROLLO IA A MEDIDA</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">ANALÍTICA PREDICTIVA</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">IA CONVERSACIONAL</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">ESTRATEGIA DE DATOS</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">CONSULTORÍA ESTRATÉGICA DE IA</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">AUTOMATIZACIÓN DE PROCESOS</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">DESARROLLO IA A MEDIDA</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">ANALÍTICA PREDICTIVA</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">IA CONVERSACIONAL</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">ESTRATEGIA DE DATOS</span><span class="ticker-dot">•</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">3-6</div>
+      <div class="stat-label">Semanas hasta un prototipo de IA funcional que puedas presentar al consejo</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">40%</div>
+      <div class="stat-label">Reducción media del tiempo de procesamiento manual en proyectos cliente</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">Día 1</div>
+      <div class="stat-label">Métricas de éxito definidas desde la primera reunión. Cero KPIs de vanidad</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="section-label">
+    <span class="section-label-line"></span>
+    <span class="section-label-text">El problema</span>
+  </div>
+  <h2>La mayoría de empresas inicia proyectos de IA <em>sin saber</em> desde dónde parte.</h2>
+  <div class="problem-grid">
+    <div class="problem-item">
+      <div class="problem-item-num">01</div>
+      <h4>Datos sin estructura</h4>
+      <p>Sin datos de calidad organizados, cualquier modelo de IA produce resultados inútiles. La madurez de datos es el primer filtro y pocos lo evalúan antes de empezar.</p>
+    </div>
+    <div class="problem-item">
+      <div class="problem-item-num">02</div>
+      <h4>Casos de uso equivocados</h4>
+      <p>Elegir el caso de uso incorrecto como primer proyecto es la causa numero uno de fracaso. No toda automatización tiene el mismo ROI ni el mismo nivel de complejidad.</p>
+    </div>
+    <div class="problem-item">
+      <div class="problem-item-num">03</div>
+      <h4>Resistencia interna no gestionada</h4>
+      <p>El mayor obstáculo en un proyecto de IA no es técnico: es cultural. Sin un diagnóstico previo de la organización, los proyectos mueren antes de llegar a producción.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="inside">
+  <div class="inside-inner">
+    <div class="section-label">
+      <span class="section-label-line"></span>
+      <span class="section-label-text">Qué incluye el diagnóstico</span>
+    </div>
+    <h2>Todo lo que necesitas saber antes de dar el primer paso</h2>
+    <div class="inside-grid">
+      <div class="inside-item">
+        <div class="inside-item-num">01</div>
+        <h4>Evaluación de madurez de datos</h4>
+        <p>25 preguntas para saber si tus datos son utilizables, dónde están las brechas críticas y qué hay que resolver primero.</p>
+      </div>
+      <div class="inside-item">
+        <div class="inside-item-num">02</div>
+        <h4>Mapa de procesos automatizables</h4>
+        <p>Un framework para identificar qué procesos de tu empresa generan el mayor ROI al automatizarse con IA.</p>
+      </div>
+      <div class="inside-item">
+        <div class="inside-item-num">03</div>
+        <h4>Diagnóstico de cultura organizativa</h4>
+        <p>Preguntas clave para detectar resistencias internas y evaluar si el equipo directivo está alineado para adoptar IA.</p>
+      </div>
+      <div class="inside-item">
+        <div class="inside-item-num">04</div>
+        <h4>Puntuación de madurez IA</h4>
+        <p>Un score de 0 a 100 que sitúa a tu empresa en una de cuatro etapas: Inicial, En desarrollo, Avanzada o Optimizada.</p>
+      </div>
+      <div class="inside-item">
+        <div class="inside-item-num">05</div>
+        <h4>Plan de acción por etapa</h4>
+        <p>Recomendaciones concretas y priorizadas según tu nivel de madurez. Sin jerga técnica, enfocado en resultados de negocio.</p>
+      </div>
+      <div class="inside-item">
+        <div class="inside-item-num">06</div>
+        <h4>Checklist de quick wins</h4>
+        <p>Los 5 pasos que cualquier empresa puede dar en los próximos 30 días para empezar a generar valor con IA, independientemente de su punto de partida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORITY -->
+<section class="authority">
+  <div class="authority-grid">
+    <div class="authority-left">
+      <div class="section-label">
+        <span class="section-label-line"></span>
+        <span class="section-label-text">Quiénes somos</span>
+      </div>
+      <h2>Ingeniería de software al servicio de tu negocio</h2>
+      <p>Viron es una consultora de IA fundada por ingenieros frustrados con proyectos que fracasan porque se tratan como problemas técnicos en lugar de retos de negocio.</p>
+      <p>Nuestro método empieza por el impacto financiero, define métricas de éxito desde el día 1 y entrega versiones funcionales en producción en 3 a 6 semanas.</p>
+    </div>
+    <div class="authority-right">
+      <div class="authority-name">Alejandro López Pinar</div>
+      <div class="authority-title">Founder &amp; Technical Lead, Viron</div>
+      <ul class="authority-items">
+        <li>7 años de experiencia en ingeniería de software (C++, Go, microservicios)</li>
+        <li>Co-fundador de Hybox, sistemas Docker escalables para cientos de usuarios simultáneos</li>
+        <li>Presidente de FITO, Foro para la Innovación Tecnológica y Educativa</li>
+        <li>Consultor técnico y mentor en C++ y Java para equipos de desarrollo</li>
+        <li>Enfoque en resultados medibles desde el primer sprint, sin KPIs de vanidad</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <h2>Descarga el diagnóstico <em>gratis</em> ahora</h2>
+    <p>Menos de 10 minutos para saber exactamente desde dónde empieza tu empresa y cuál es el próximo paso correcto.</p>
+    <div class="final-form">
+      <form id="finalForm" onsubmit="handleSubmit(event,'finalSuccess')">
+        <input type="text" name="name" placeholder="Tu nombre" required>
+        <input type="email" name="email" placeholder="Tu email profesional" required>
+        <button type="submit">Descargar el Diagnóstico de Madurez IA &rarr;</button>
+      </form>
+      <p class="final-privacy">Sin spam. Solo el diagnóstico y contenido relevante de Viron Global Solutions.</p>
+      <div class="final-success" id="finalSuccess">
+        <strong>Perfecto.</strong>
+        <p>Revisa tu bandeja de entrada en los próximos minutos. El diagnóstico completo ya está de camino.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="https://www.viron.es" class="footer-logo">
+    <svg width="20" height="23" viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="20,2 38.2,12.5 38.2,33.5 20,44 1.8,33.5 1.8,12.5" fill="rgba(255,255,255,0.5)"/>
+      <polygon points="20,10 30.9,16.5 30.9,29.5 20,36 9.1,29.5 9.1,16.5" fill="rgba(10,10,10,0.8)"/>
+    </svg>
+    <span class="footer-copy" style="margin-left:8px;">VIRON Global Solutions</span>
+  </a>
+  <span class="footer-copy">2026 Viron Global Solutions. Todos los derechos reservados.</span>
+  <a href="https://www.viron.es/privacidad" class="footer-link">Privacidad</a>
+</footer>
+
+<script>
+function handleSubmit(event, successId) {
+  event.preventDefault();
+  const form = event.target;
+  form.style.display = 'none';
+  document.getElementById(successId).style.display = 'block';
+}
+</script>
+</body>
+</html>
